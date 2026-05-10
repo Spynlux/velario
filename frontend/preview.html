@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Preview velas · Velario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .row { display: flex; gap: 30px; align-items: flex-end; flex-wrap: wrap; padding: 30px; }
+    .row .label {
+      font-family: var(--serif); font-size: 14px; color: var(--ink-faint);
+      text-align: center; margin-top: 12px; letter-spacing: 0.05em;
+    }
+    .row .item { text-align: center; }
+    h2 { font-family: var(--serif); margin: 30px 30px 0; color: var(--gold); }
+  </style>
+</head>
+<body>
+  <h2>Misma vela en diferentes estados (de llena a casi consumida)</h2>
+  <div class="row" id="row1"></div>
+
+  <h2>Catálogo en miniatura (tamaño tarjeta)</h2>
+  <div class="row" id="row2"></div>
+
+  <h2>Tamaño grande (vista de vela ardiendo)</h2>
+  <div class="row" id="row3"></div>
+
+  <h2>Resultado final (vela consumida con su forma)</h2>
+  <div class="row" id="row4"></div>
+
+  <h2>Catálogo completo de formas (40)</h2>
+  <div class="row" id="row5"></div>
+
+  <h2>Variantes de llama (7)</h2>
+  <div class="row" id="row-flames"></div>
+
+  <h2>Variantes de humo (7)</h2>
+  <div class="row" id="row-smokes"></div>
+
+  <script src="/js/common.js"></script>
+  <script>
+    const TYPES = [
+      { id:"verde", name:"Verde", color:"#27ae60", glow:"#7be495", format:"7d", durationHours:168 },
+      { id:"roja", name:"Roja", color:"#c0392b", glow:"#ff6b5a", format:"7d", durationHours:168 },
+      { id:"blanca", name:"Blanca", color:"#fdfaf2", glow:"#fff5d6", format:"votiva", durationHours:6 },
+      { id:"morada", name:"Morada", color:"#7d3c98", glow:"#c490e6", format:"24h", durationHours:24 },
+      { id:"dorada", name:"Dorada", color:"#d4af37", glow:"#ffe27a", format:"24h", durationHours:24 },
+      { id:"azul", name:"Azul", color:"#2980b9", glow:"#7ec8ff", format:"votiva", durationHours:6 },
+      { id:"negra", name:"Negra", color:"#1a1a1a", glow:"#5a5a5a", format:"7d", durationHours:168 },
+    ];
+
+    const stages = [
+      { progress: 0.0,  label: "Recién encendida (100%)" },
+      { progress: 0.2,  label: "Quemándose (80%)" },
+      { progress: 0.5,  label: "Mitad (50%)" },
+      { progress: 0.85, label: "Casi consumida (15%)" }
+    ];
+
+    // Row 1: verde a diferentes stages
+    document.getElementById("row1").innerHTML = stages.map(s => `
+      <div class="item">
+        ${candleHTML({ type: TYPES[0], progress: s.progress, finished: false }, { width: 140, height: 230 })}
+        <div class="label">${s.label}</div>
+      </div>`).join("");
+
+    // Row 2: catálogo en miniatura
+    document.getElementById("row2").innerHTML = TYPES.map(t => `
+      <div class="item" style="width:100px">
+        <div class="candle-mini" style="width:100px; height:160px; margin:0 auto; display:flex; align-items:flex-end; justify-content:center;">
+          ${candleHTML({ type: t, progress: 0.0, finished: false }, { width: 70, height: 130 })}
+        </div>
+        <div class="label">${t.name}</div>
+      </div>`).join("");
+
+    // Row 3: tamaño grande
+    document.getElementById("row3").innerHTML = `
+      <div class="item">
+        ${candleHTML({ type: TYPES[1], progress: 0.0, finished: false }, { width: 200, height: 340 })}
+        <div class="label">Roja recién encendida</div>
+      </div>
+      <div class="item">
+        ${candleHTML({ type: TYPES[4], progress: 0.4, finished: false }, { width: 200, height: 340 })}
+        <div class="label">Dorada al 60%</div>
+      </div>
+      <div class="item">
+        ${candleHTML({ type: TYPES[3], progress: 0.85, finished: false }, { width: 200, height: 340 })}
+        <div class="label">Morada al 15%</div>
+      </div>
+    `;
+
+    // Row 4: resultado final con formas
+    const FAKE_SHAPES = [
+      { name: "Cruz", svg: '<path d="M85 30 h30 v55 h55 v30 h-55 v55 h-30 v-55 h-55 v-30 h55 z" fill="currentColor"/>' },
+      { name: "Corazón", svg: '<path d="M100 170 C 40 130, 30 80, 60 55 C 80 40, 95 50, 100 70 C 105 50, 120 40, 140 55 C 170 80, 160 130, 100 170 Z" fill="currentColor"/>' },
+      { name: "Estrella", svg: '<path d="M100 25 L120 80 L178 82 L132 117 L150 172 L100 140 L50 172 L68 117 L22 82 L80 80 Z" fill="currentColor"/>' },
+      { name: "Espiral", svg: '<path d="M100 100 m -55 0 a 55 55 0 1 0 110 0 a 55 55 0 1 0 -110 0 m 25 0 a 30 30 0 1 1 60 0 a 30 30 0 1 1 -60 0 m 12 0 a 18 18 0 1 0 36 0 a 18 18 0 1 0 -36 0" fill="currentColor"/>' }
+    ];
+    document.getElementById("row4").innerHTML = [TYPES[0], TYPES[2], TYPES[4], TYPES[6]].map((t, i) => `
+      <div class="item">
+        ${candleHTML({ type: t, progress: 1, finished: true, shape: FAKE_SHAPES[i] }, { width: 180, height: 240 })}
+        <div class="label">${t.name} → ${FAKE_SHAPES[i].name}</div>
+      </div>`).join("");
+
+    // Row 5: catálogo completo de las 40 formas, fetch vivo desde la API
+    fetch('/api/shapes').then(r => r.json()).then(data => {
+      const omenColor = {
+        muy_favorable: '#27ae60',
+        favorable: '#7be495',
+        ambiguo: '#f1c40f',
+        advertencia: '#c0392b'
+      };
+      const TYPE_GOLD = { id:"oro", color:"#d4af37", glow:"#ffe27a" };
+      document.getElementById("row5").innerHTML = data.shapes.map(s => {
+        const fakeType = { ...TYPE_GOLD, color: omenColor[s.omen] || '#d4af37', glow: omenColor[s.omen] || '#ffe27a' };
+        return `
+          <div class="item" style="width:120px">
+            ${candleHTML({ type: fakeType, progress: 1, finished: true, shape: s }, { width: 110, height: 150 })}
+            <div class="label">${s.name}</div>
+          </div>`;
+      }).join("");
+    });
+
+    // Variantes de llama
+    const FLAME_IDS = [
+      { id:"constante",  name:"Constante e intensa" },
+      { id:"titilante",  name:"Titilante" },
+      { id:"debil",      name:"Débil" },
+      { id:"derecha",    name:"Inclinada derecha" },
+      { id:"izquierda",  name:"Inclinada izquierda" },
+      { id:"color_vivo", name:"Color vivo" },
+      { id:"azul",       name:"Azul (espiritual)" }
+    ];
+    document.getElementById("row-flames").innerHTML = FLAME_IDS.map(f => `
+      <div class="item">
+        ${candleHTML({
+          type: TYPES[2], progress: 0.0, finished: false,
+          flame: { id: f.id }, smoke: { id: 'recto' }
+        }, { width: 140, height: 230 })}
+        <div class="label">${f.name}</div>
+      </div>`).join("");
+
+    // Variantes de humo
+    const SMOKE_IDS = [
+      { id:"recto",            name:"Recto y limpio" },
+      { id:"blanco_disperso",  name:"Blanco disperso" },
+      { id:"denso",            name:"Denso elevándose" },
+      { id:"derecha",          name:"Hacia la derecha" },
+      { id:"izquierda",        name:"Hacia la izquierda" },
+      { id:"negro_espeso",     name:"Negro espeso" },
+      { id:"tenue",            name:"Tenue" }
+    ];
+    document.getElementById("row-smokes").innerHTML = SMOKE_IDS.map(s => `
+      <div class="item">
+        ${candleHTML({
+          type: TYPES[2], progress: 0.0, finished: false,
+          flame: { id: 'constante' }, smoke: { id: s.id }
+        }, { width: 140, height: 230 })}
+        <div class="label">${s.name}</div>
+      </div>`).join("");
+  </script>
+</body>
+</html>

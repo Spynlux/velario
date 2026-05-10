@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Encender vela · Velario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="container">
+    <div id="content">
+      <div class="loading"><div class="spinner"></div></div>
+    </div>
+  </main>
+
+  <!-- Modal pago (mock) -->
+  <div id="modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>Confirmar pago</h3>
+      <p>Pago simulado para esta demo. En producción se conectaría Stripe Checkout.</p>
+      <div class="pay-fields">
+        <input type="text" placeholder="Nombre en la tarjeta" id="cc-name" value="DEMO USER" />
+        <input type="text" placeholder="Número de tarjeta (mock)" id="cc-number" value="4242 4242 4242 4242" />
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="btn-cancel-pay">Cancelar</button>
+        <button class="btn" id="btn-confirm-pay">Pagar y encender</button>
+      </div>
+      <div class="note">No se procesa ningún cargo real.</div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/light.js"></script>
+</body>
+</html>

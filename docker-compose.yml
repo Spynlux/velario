@@ -1,0 +1,28 @@
+# Velario — definición del servicio
+#
+# Patrón idéntico a /opt/mcp-gmail/docker-compose.yml:
+#   - se une a la red `n8n_default` como externa (donde vive Caddy)
+#   - NO expone puertos al host: Caddy lo alcanza por DNS interno (`velario:3000`)
+#   - persistencia del JSON de velas vía bind mount `./store`
+
+services:
+  velario:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: velario:latest
+    container_name: velario
+    restart: unless-stopped
+    networks:
+      - n8n_default
+    environment:
+      - PORT=3000
+      - TIME_SCALE=1
+    volumes:
+      # Persistencia: sobrevive a docker compose down/up, rebuilds y reboots.
+      # Backup futuro = copiar /opt/velario/store/candles.json.
+      - ./store:/app/backend/store
+
+networks:
+  n8n_default:
+    external: true

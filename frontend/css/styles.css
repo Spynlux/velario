@@ -1,0 +1,1345 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   Velario · estilos globales
+   Estética mística: fondo profundo, oro cálido, tipografía serif elegante.
+   ────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --bg-0: #0a0814;
+  --bg-1: #14101f;
+  --bg-2: #1b1530;
+  --ink: #f5ecd6;
+  --ink-dim: #c9bfa6;
+  --ink-faint: #8a8270;
+  --gold: #d4af37;
+  --gold-soft: #b8923a;
+  --gold-glow: rgba(212, 175, 55, 0.35);
+  --danger: #d97777;
+  --ok: #7bc88a;
+  --serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --radius: 14px;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--bg-0);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.06), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(125, 60, 152, 0.08), transparent 50%),
+    linear-gradient(180deg, #0a0814 0%, #14101f 60%, #0a0814 100%);
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Estrellitas sutiles */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255, 240, 200, 0.4), transparent),
+    radial-gradient(1px 1px at 70% 60%, rgba(255, 240, 200, 0.3), transparent),
+    radial-gradient(1px 1px at 40% 80%, rgba(255, 240, 200, 0.5), transparent),
+    radial-gradient(1px 1px at 90% 20%, rgba(255, 240, 200, 0.3), transparent),
+    radial-gradient(1px 1px at 10% 70%, rgba(255, 240, 200, 0.4), transparent),
+    radial-gradient(2px 2px at 50% 50%, rgba(255, 240, 200, 0.2), transparent),
+    radial-gradient(1px 1px at 85% 85%, rgba(255, 240, 200, 0.3), transparent);
+  background-size: 100% 100%;
+  opacity: 0.6;
+}
+
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--ink); }
+
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; letter-spacing: 0.01em; }
+
+/* ── Layout ────────────────────────────────────────────────────────────── */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 22px 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+.brand .flame-emoji {
+  font-size: 30px;
+  filter: drop-shadow(0 0 8px var(--gold-glow));
+}
+
+.nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  padding: 9px 16px;
+  border: 1px solid rgba(212, 175, 55, 0.30);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.nav a:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.06);
+}
+.nav a.active {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.10);
+}
+
+@media (max-width: 720px) {
+  .site-header { padding: 16px 16px; gap: 12px; }
+  .brand { font-size: 21px; gap: 8px; }
+  .brand .flame-emoji { font-size: 24px; }
+  .nav { gap: 8px; }
+  .nav a { padding: 7px 12px; font-size: 10.5px; letter-spacing: 0.07em; }
+}
+@media (max-width: 420px) {
+  .brand { font-size: 18px; }
+  .brand .flame-emoji { font-size: 21px; }
+  .nav a { padding: 6px 10px; font-size: 9.5px; letter-spacing: 0.05em; }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 32px 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero {
+  text-align: center;
+  padding: 60px 24px 40px;
+}
+.hero h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  margin: 0 0 18px;
+  background: linear-gradient(180deg, var(--ink) 30%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--ink-dim);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* ── Catálogo ──────────────────────────────────────────────────────────── */
+
+.section-title {
+  text-align: center;
+  margin: 60px 0 36px;
+}
+.section-title h2 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+.section-title p {
+  color: var(--ink-faint);
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.candle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.candle-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: var(--radius);
+  padding: 28px 24px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  /* overflow visible para que la llama no se recorte por encima de la vela */
+}
+.candle-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 0%, var(--card-glow, transparent) 0%, transparent 60%);
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.candle-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+.candle-card:hover::before { opacity: 1; }
+
+.candle-card .candle-mini {
+  width: 100px;
+  height: 160px;
+  margin: 0 auto 18px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.candle-card h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+.candle-card .format {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 12px;
+}
+.candle-card .keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin: 12px 0 16px;
+}
+.candle-card .keyword {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  color: var(--ink-dim);
+}
+.candle-card .price {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+}
+.candle-card .price .amount {
+  font-size: 20px;
+  font-family: var(--serif);
+  color: var(--gold);
+}
+.candle-card .price .duration {
+  font-size: 12px;
+  color: var(--ink-faint);
+  letter-spacing: 0.05em;
+}
+
+/* ── Vela: render compartido ───────────────────────────────────────────── */
+/*
+   Estructura (vela como pilar standalone, sin vaso/contenedor):
+     .candle-figure  (caja de tamaño --cw × --ch)
+       └── .glass    (wrapper transparente — solo posiciona la cera)
+              └── .wax (cuerpo de cera; ::before = pool fundido, ::after = halo)
+       ├── .wick     (mecha — sobre la superficie de la cera)
+       └── .flame    (llama — sobre la mecha)
+
+   La altura de cera se controla con --wax-frac (0..1, sin unidad), que permite
+   posicionar mecha y llama con calc() en píxeles exactos.
+   La vela "se consume" reduciendo la altura de la cera; al ser un pilar sin
+   contenedor, parece físicamente más corta a medida que se quema.
+*/
+
+.candle-figure {
+  position: relative;
+  display: inline-block;
+  vertical-align: bottom;
+  width: var(--cw, 120px);
+  height: var(--ch, 200px);
+}
+
+/* Wrapper transparente — solo sirve para posicionar la cera */
+.candle-figure .glass {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Cuerpo de cera (vela pilar standalone) ────────────────────────────── */
+
+.candle-figure .wax {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--wax-frac, 1) * 100%);
+  background:
+    /* highlight central — efecto cilíndrico 3D */
+    radial-gradient(ellipse 55% 100% at 50% 50%,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.06) 35%,
+      transparent 65%),
+    /* sombreado lateral, oscurece hacia los bordes del cilindro */
+    linear-gradient(90deg,
+      var(--wax-color-deep, #888) 0%,
+      var(--wax-color-deep, #888) 5%,
+      var(--wax-color, #ccc) 30%,
+      var(--wax-color, #ccc) 70%,
+      var(--wax-color-deep, #888) 95%,
+      var(--wax-color-deep, #888) 100%),
+    /* color base del cuerpo, leve oscurecimiento abajo */
+    linear-gradient(180deg,
+      var(--wax-color, #ccc) 0%,
+      var(--wax-color-deep, #888) 100%);
+  background-blend-mode: screen, multiply, normal;
+  border-radius: 6px 6px 5px 5px;
+  transition: height 1s linear;
+  box-shadow:
+    /* sombra interna leve abajo (efecto base) */
+    inset 0 -3px 6px rgba(0, 0, 0, 0.30),
+    /* sombra proyectada al suelo */
+    0 10px 22px rgba(0, 0, 0, 0.55),
+    /* halo cálido alrededor de la vela (luz emitida) */
+    0 0 50px var(--candle-glow, rgba(255, 200, 80, 0.35));
+}
+
+/* Pool de cera fundida (menisco cóncavo) en la superficie */
+.candle-figure .wax::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 4%;
+  right: 4%;
+  height: 12px;
+  background:
+    /* depresión central oscura — la vela se ha ahuecado por la llama */
+    radial-gradient(ellipse 80% 230% at 50% 100%,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.18) 35%,
+      transparent 70%),
+    /* color cera (más oscura arriba por el reborde) */
+    linear-gradient(180deg,
+      var(--wax-color-deep, #888) 0%,
+      var(--wax-color, #ccc) 70%,
+      var(--wax-color, #ccc) 100%);
+  border-radius: 50% / 60% 60% 40% 40%;
+  filter: blur(0.4px);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Halo cálido proyectado por la llama sobre la superficie de la cera */
+.candle-figure .wax::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 26px;
+  background: radial-gradient(ellipse at 50% 0%,
+    var(--candle-glow, rgba(255, 200, 100, 0.6)) 0%,
+    transparent 70%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(2px);
+  opacity: 0.95;
+  z-index: 2;
+}
+
+/* ── Mecha — fuera del glass, no se recorta ────────────────────────────── */
+
+.candle-figure .wick {
+  position: absolute;
+  bottom: calc(var(--wax-frac, 1) * var(--ch, 200px) - 1px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--cw, 120px) * 0.022 + 1px);
+  height: calc(var(--cw, 120px) * 0.06 + 4px);
+  background: linear-gradient(180deg,
+    #fff5b0 0%,
+    #ffb04a 12%,
+    #4a2810 38%,
+    #1a0e02 100%);
+  border-radius: 1.5px;
+  z-index: 6;
+  transition: bottom 1s linear;
+  box-shadow:
+    0 -2px 4px rgba(255, 150, 50, 0.55),
+    0 0 1.5px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Llama — fuera del glass, escala con el ancho de la vela ───────────── */
+
+.candle-figure .flame {
+  position: absolute;
+  bottom: calc(var(--wax-frac, 1) * var(--ch, 200px) + var(--cw, 120px) * 0.05 + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--cw, 120px) * 0.13 + 4px);
+  height: calc(var(--cw, 120px) * 0.22 + 6px);
+  z-index: 7;
+  transition: bottom 1s linear;
+  pointer-events: none;
+}
+.candle-figure .flame .flame-outer,
+.candle-figure .flame .flame-inner {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%;
+  filter: blur(0.5px);
+}
+.candle-figure .flame .flame-outer {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 78%,
+    #fff2b0 0%,
+    #ffae3a 22%,
+    #ff7733 50%,
+    #c0451a 80%,
+    transparent 100%);
+  animation: flicker-outer 0.18s infinite alternate ease-in-out;
+}
+.candle-figure .flame .flame-inner {
+  width: 50%;
+  height: 60%;
+  background: radial-gradient(ellipse at 50% 70%,
+    #ffffff 0%,
+    #fff8c0 35%,
+    #ffd970 70%,
+    #ffae3b 100%);
+  animation: flicker-inner 0.13s infinite alternate ease-in-out;
+}
+.candle-figure .flame .flame-glow {
+  position: absolute;
+  bottom: -25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--cw, 120px) * 0.7 + 30px);
+  height: calc(var(--cw, 120px) * 0.7 + 30px);
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 200, 100, 0.55) 0%,
+    rgba(255, 150, 50, 0.20) 35%,
+    transparent 70%);
+  filter: blur(10px);
+  animation: glow-pulse 1.4s infinite alternate ease-in-out;
+  z-index: -1;
+}
+
+@keyframes flicker-outer {
+  0%   { transform: translateX(-50%) scale(1, 1) rotate(-1deg); opacity: 0.95; }
+  50%  { transform: translateX(-52%) scale(0.94, 1.06) rotate(1.5deg); opacity: 1; }
+  100% { transform: translateX(-48%) scale(1.05, 0.95) rotate(-2deg); opacity: 0.92; }
+}
+@keyframes flicker-inner {
+  0%   { transform: translateX(-50%) scale(1, 1); }
+  50%  { transform: translateX(-51%) scale(0.90, 1.10); }
+  100% { transform: translateX(-49%) scale(1.07, 0.92); }
+}
+@keyframes glow-pulse {
+  0%   { opacity: 0.55; transform: translateX(-50%) scale(1); }
+  100% { opacity: 1;    transform: translateX(-50%) scale(1.18); }
+}
+
+/* ── Variantes de la llama (data-flame) ────────────────────────────────── */
+
+/* Origen de transformación al pie de la llama, para inclinaciones naturales */
+.candle-figure .flame { transform-origin: 50% 100%; }
+
+/* Constante e intensa: parpadeo lento y firme */
+.candle-figure[data-flame="constante"] .flame .flame-outer { animation-duration: 0.45s; animation-timing-function: ease-in-out; }
+.candle-figure[data-flame="constante"] .flame .flame-inner { animation-duration: 0.35s; }
+.candle-figure[data-flame="constante"] .flame .flame-glow  { animation-duration: 1.8s; }
+
+/* Titilante: parpadeo rapidísimo */
+.candle-figure[data-flame="titilante"] .flame .flame-outer { animation-duration: 0.07s; }
+.candle-figure[data-flame="titilante"] .flame .flame-inner { animation-duration: 0.05s; }
+.candle-figure[data-flame="titilante"] .flame .flame-glow  { animation-duration: 0.5s; }
+
+/* Débil: pequeña, opaca */
+.candle-figure[data-flame="debil"] .flame {
+  transform: translateX(-50%) scale(0.62);
+  opacity: 0.6;
+}
+.candle-figure[data-flame="debil"] .flame .flame-glow { opacity: 0.3 !important; }
+
+/* Inclinada a la izquierda */
+.candle-figure[data-flame="izquierda"] .flame {
+  transform: translateX(-50%) rotate(-18deg);
+}
+
+/* Inclinada a la derecha */
+.candle-figure[data-flame="derecha"] .flame {
+  transform: translateX(-50%) rotate(18deg);
+}
+
+/* Color vivo: naranjas y rojos saturados */
+.candle-figure[data-flame="color_vivo"] .flame .flame-outer {
+  background: radial-gradient(ellipse at 50% 78%,
+    #fff8a0 0%,
+    #ff8c1a 25%,
+    #ff3a00 60%,
+    #a01200 90%,
+    transparent 100%);
+}
+.candle-figure[data-flame="color_vivo"] .flame .flame-inner {
+  background: radial-gradient(ellipse at 50% 70%,
+    #ffffff 0%,
+    #fff0a0 30%,
+    #ffaa44 70%,
+    #ff5500 100%);
+}
+.candle-figure[data-flame="color_vivo"] .flame .flame-glow {
+  background: radial-gradient(circle,
+    rgba(255, 130, 30, 0.65) 0%,
+    rgba(255, 60, 10, 0.25) 35%,
+    transparent 70%);
+}
+
+/* Azul: presencia espiritual, raro */
+.candle-figure[data-flame="azul"] .flame .flame-outer {
+  background: radial-gradient(ellipse at 50% 78%,
+    #ffffff 0%,
+    #d6e6ff 25%,
+    #88aadd 55%,
+    #3355aa 85%,
+    transparent 100%);
+}
+.candle-figure[data-flame="azul"] .flame .flame-inner {
+  background: radial-gradient(ellipse at 50% 70%,
+    #ffffff 0%,
+    #e8f0ff 35%,
+    #a0bee0 70%,
+    #5577bb 100%);
+}
+.candle-figure[data-flame="azul"] .flame .flame-glow {
+  background: radial-gradient(circle,
+    rgba(150, 200, 255, 0.6) 0%,
+    rgba(80, 130, 255, 0.2) 35%,
+    transparent 70%);
+}
+
+/* ── HUMO — capnomancia ────────────────────────────────────────────────── */
+
+.candle-figure .smoke {
+  position: absolute;
+  /* Se sitúa justo encima de la llama */
+  bottom: calc(var(--wax-frac, 1) * var(--ch, 200px) + var(--cw, 120px) * 0.27 + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--cw, 120px) * 0.5 + 10px);
+  height: calc(var(--ch, 200px) * 0.45);
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0.85;
+  transition: bottom 1s linear;
+}
+
+.candle-figure .smoke .puff {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--cw, 120px) * 0.10 + 5px);
+  height: calc(var(--cw, 120px) * 0.10 + 5px);
+  margin-left: calc((var(--cw, 120px) * 0.10 + 5px) / -2);
+  background: radial-gradient(circle,
+    rgba(220, 220, 230, 0.55) 0%,
+    rgba(220, 220, 230, 0.30) 40%,
+    transparent 70%);
+  border-radius: 50%;
+  filter: blur(2.5px);
+  opacity: 0;
+  animation: smoke-rise 3.6s infinite ease-out;
+}
+.candle-figure .smoke .puff:nth-child(1) { animation-delay: 0s; }
+.candle-figure .smoke .puff:nth-child(2) { animation-delay: 0.7s; }
+.candle-figure .smoke .puff:nth-child(3) { animation-delay: 1.4s; }
+.candle-figure .smoke .puff:nth-child(4) { animation-delay: 2.1s; }
+.candle-figure .smoke .puff:nth-child(5) { animation-delay: 2.8s; }
+
+@keyframes smoke-rise {
+  0%   { transform: translateY(0)     translateX(0)    scale(0.4); opacity: 0; }
+  15%  {                                                          opacity: 0.55; }
+  100% { transform: translateY(-100%) translateX(0)    scale(2.4); opacity: 0; }
+}
+@keyframes smoke-rise-disperse {
+  0%   { transform: translateY(0)     translateX(0)    scale(0.3); opacity: 0; }
+  15%  {                                                          opacity: 0.6; }
+  100% { transform: translateY(-100%) translateX(0)    scale(3.4); opacity: 0; }
+}
+@keyframes smoke-rise-right {
+  0%   { transform: translateY(0)     translateX(0)    scale(0.4); opacity: 0; }
+  15%  {                                                          opacity: 0.55; }
+  100% { transform: translateY(-100%) translateX(70%)  scale(2.5); opacity: 0; }
+}
+@keyframes smoke-rise-left {
+  0%   { transform: translateY(0)     translateX(0)    scale(0.4); opacity: 0; }
+  15%  {                                                          opacity: 0.55; }
+  100% { transform: translateY(-100%) translateX(-70%) scale(2.5); opacity: 0; }
+}
+
+/* Variantes del humo */
+
+.candle-figure[data-smoke="recto"] .smoke .puff {
+  animation-duration: 4s;
+}
+
+.candle-figure[data-smoke="blanco_disperso"] .smoke .puff {
+  animation-name: smoke-rise-disperse;
+  animation-duration: 2.2s;
+  background: radial-gradient(circle,
+    rgba(245, 245, 255, 0.75) 0%,
+    rgba(245, 245, 255, 0.30) 45%,
+    transparent 70%);
+}
+
+.candle-figure[data-smoke="denso"] .smoke .puff {
+  width: calc(var(--cw, 120px) * 0.13 + 7px);
+  height: calc(var(--cw, 120px) * 0.13 + 7px);
+  margin-left: calc((var(--cw, 120px) * 0.13 + 7px) / -2);
+  background: radial-gradient(circle,
+    rgba(190, 190, 205, 0.85) 0%,
+    rgba(190, 190, 205, 0.45) 40%,
+    transparent 75%);
+  animation-duration: 4.5s;
+}
+
+.candle-figure[data-smoke="derecha"] .smoke .puff {
+  animation-name: smoke-rise-right;
+}
+
+.candle-figure[data-smoke="izquierda"] .smoke .puff {
+  animation-name: smoke-rise-left;
+}
+
+.candle-figure[data-smoke="negro_espeso"] .smoke .puff {
+  background: radial-gradient(circle,
+    rgba(40, 40, 55, 0.80) 0%,
+    rgba(40, 40, 55, 0.40) 40%,
+    transparent 75%);
+  width: calc(var(--cw, 120px) * 0.12 + 6px);
+  height: calc(var(--cw, 120px) * 0.12 + 6px);
+  margin-left: calc((var(--cw, 120px) * 0.12 + 6px) / -2);
+  filter: blur(2px);
+}
+
+.candle-figure[data-smoke="tenue"] .smoke {
+  opacity: 0.30;
+}
+.candle-figure[data-smoke="tenue"] .smoke .puff {
+  width: calc(var(--cw, 120px) * 0.06 + 3px);
+  height: calc(var(--cw, 120px) * 0.06 + 3px);
+  margin-left: calc((var(--cw, 120px) * 0.06 + 3px) / -2);
+  animation-duration: 5s;
+}
+
+/* Cuando termina */
+.candle-figure.finished .flame,
+.candle-figure.finished .wick,
+.candle-figure.finished .wax,
+.candle-figure.finished .smoke {
+  display: none;
+}
+
+/* Forma final — solo la silueta, en el color de la vela quemada, sin contenedor */
+.wax-shape {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* sin fondo, sin caja — la forma flota libre */
+}
+.wax-shape svg {
+  width: 78%;
+  max-height: 86%;
+  color: var(--wax-color);
+  /* fill heredable: las paths/circles sin fill propio toman el color de la vela */
+  fill: currentColor;
+  filter:
+    /* halo cálido suave alrededor del resultado */
+    drop-shadow(0 0 18px var(--candle-glow, rgba(212, 175, 55, 0.55)))
+    drop-shadow(0 0 6px var(--candle-glow, rgba(212, 175, 55, 0.5)))
+    /* sombra para dar volumen a la silueta */
+    drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+}
+/* Por si algún elemento SVG hijo trae fill="" vacío o un fill negro implícito */
+.wax-shape svg path:not([fill]),
+.wax-shape svg circle:not([fill]),
+.wax-shape svg ellipse:not([fill]),
+.wax-shape svg rect:not([fill]),
+.wax-shape svg polygon:not([fill]),
+.wax-shape svg text:not([fill]) {
+  fill: currentColor;
+}
+
+/* ── Página: encender vela ─────────────────────────────────────────────── */
+
+.layout-light {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: start;
+  margin-top: 30px;
+}
+@media (max-width: 800px) {
+  .layout-light { grid-template-columns: 1fr; gap: 30px; }
+}
+
+.candle-preview {
+  position: sticky;
+  top: 30px;
+  text-align: center;
+}
+@media (max-width: 800px) {
+  /* En una sola columna, sticky hace que la previsualización flote encima
+     del formulario al scrollear y se solape el texto. La desactivamos. */
+  .candle-preview { position: static; top: auto; }
+}
+.candle-preview .candle-figure {
+  margin-bottom: 24px;
+}
+.candle-preview h2 {
+  font-size: 28px;
+  margin: 0 0 6px;
+  color: var(--gold);
+}
+.candle-preview .format {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 16px;
+}
+.candle-preview .meaning {
+  color: var(--ink-dim);
+  line-height: 1.6;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 18px 20px;
+  border-left: 3px solid var(--gold);
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+.candle-preview .for {
+  color: var(--ink-faint);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.form-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.form-card h2 {
+  font-size: 26px;
+  margin: 0 0 8px;
+}
+.form-card .lede {
+  color: var(--ink-faint);
+  margin: 0 0 24px;
+  font-size: 14px;
+}
+
+.field { margin-bottom: 22px; }
+.field label {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 8px;
+}
+.field input[type="text"],
+.field textarea {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  padding: 14px 16px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field input[type="text"]:focus,
+.field textarea:focus { border-color: var(--gold); }
+.field textarea { min-height: 110px; line-height: 1.5; }
+.field .help {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-top: 6px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 8px 0 4px;
+  cursor: pointer;
+}
+.checkbox-row input { margin-top: 4px; }
+.checkbox-row .label-text { flex: 1; }
+.checkbox-row .label-text strong { display: block; color: var(--ink); }
+.checkbox-row .label-text span { font-size: 13px; color: var(--ink-faint); }
+
+.summary {
+  background: rgba(212, 175, 55, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 20px 0;
+}
+.summary .row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.summary .row:last-child { margin-bottom: 0; padding-top: 8px; border-top: 1px solid rgba(212, 175, 55, 0.15); }
+.summary .row .v { color: var(--ink); }
+.summary .row.total .v { color: var(--gold); font-family: var(--serif); font-size: 22px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, var(--gold) 0%, var(--gold-soft) 100%);
+  color: #1a1408;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+  font-weight: 600;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(212, 175, 55, 0.3); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn.btn-block { width: 100%; }
+.btn.btn-ghost {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+.btn.btn-ghost:hover { background: rgba(212, 175, 55, 0.1); color: var(--ink); }
+
+.error {
+  background: rgba(217, 119, 119, 0.1);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+/* ── Página: ver vela ──────────────────────────────────────────────────── */
+
+.view-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-top: 40px;
+}
+@media (max-width: 800px) { .view-wrap { grid-template-columns: 1fr; gap: 30px; } }
+
+.view-candle { text-align: center; }
+.view-candle .candle-figure {
+  --cw: 200px;
+  --ch: 340px;
+}
+.view-candle .countdown {
+  font-family: var(--serif);
+  font-size: 42px;
+  color: var(--gold);
+  margin-top: 24px;
+  letter-spacing: 0.04em;
+}
+.view-candle .countdown small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 6px;
+}
+.view-candle .progress-bar {
+  margin: 16px auto 0;
+  width: 80%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.view-candle .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+  width: 0%;
+  transition: width 1s linear;
+}
+
+.view-candle .fullscreen-toggle {
+  margin-top: 22px;
+  font-size: 13px;
+  padding: 9px 18px;
+}
+.view-candle .fullscreen-toggle::before {
+  content: '⤢';
+  margin-right: 6px;
+  font-size: 15px;
+}
+
+/* ── Modo pantalla completa de la vela ─────────────────────────────────── */
+
+body.fullscreen-mode { overflow: hidden; }
+
+.view-candle.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(212, 175, 55, 0.10), transparent 55%),
+    linear-gradient(180deg, #0a0814 0%, #14101f 60%, #0a0814 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px 60px;
+  margin: 0;
+  animation: fullscreen-fade-in 0.35s ease-out;
+}
+@keyframes fullscreen-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.view-candle.fullscreen #candle-figure-host {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 24px;
+  /* deja sitio para que la llama sobresalga sin recortarse arriba */
+  padding-top: 60px;
+}
+
+.view-candle.fullscreen .countdown {
+  font-size: clamp(38px, 9vw, 64px);
+  margin-top: 12px;
+}
+.view-candle.fullscreen .progress-bar {
+  width: min(80vw, 420px);
+  margin-top: 18px;
+}
+
+/* Botón salir (visible solo en fullscreen) */
+.fullscreen-exit {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 1010;
+  background: rgba(20, 16, 31, 0.85);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: var(--sans);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  transition: background 0.2s, color 0.2s;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+}
+.fullscreen-exit::before {
+  content: '✕';
+  font-size: 14px;
+}
+.fullscreen-exit:hover {
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--ink);
+}
+body.fullscreen-mode .fullscreen-exit { display: inline-flex; }
+
+/* Toggle "pantalla completa" oculto cuando ya estamos en fullscreen */
+.view-candle.fullscreen .fullscreen-toggle { display: none; }
+
+.view-info h1 {
+  font-size: 32px;
+  margin: 0 0 6px;
+}
+.view-info .lit-by {
+  font-size: 14px;
+  color: var(--ink-faint);
+  margin-bottom: 24px;
+}
+.view-info .petition {
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid var(--gold);
+  padding: 20px 22px;
+  border-radius: 6px;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink);
+  font-style: italic;
+  margin: 0 0 24px;
+}
+.view-info .petition::before { content: '“'; color: var(--gold); margin-right: 4px; }
+.view-info .petition::after { content: '”'; color: var(--gold); margin-left: 4px; }
+
+.view-info .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--ink-faint);
+  margin-bottom: 28px;
+}
+.view-info .meta span { display: flex; align-items: center; gap: 6px; }
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.share .btn {
+  padding: 10px 16px;
+  font-size: 14px;
+  font-family: var(--sans);
+  letter-spacing: 0;
+}
+
+/* Resultado final */
+.result-card {
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.02));
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-top: 30px;
+  text-align: center;
+  animation: result-reveal 0.8s ease-out;
+}
+@keyframes result-reveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.result-card .omen-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.result-card .shape-display {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 18px;
+  color: var(--gold);
+  filter: drop-shadow(0 0 20px var(--gold-glow));
+}
+.result-card .shape-display svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+.result-card .shape-display svg path:not([fill]),
+.result-card .shape-display svg circle:not([fill]),
+.result-card .shape-display svg ellipse:not([fill]),
+.result-card .shape-display svg rect:not([fill]),
+.result-card .shape-display svg polygon:not([fill]),
+.result-card .shape-display svg text:not([fill]) {
+  fill: currentColor;
+}
+.result-card h2 {
+  font-size: 32px;
+  margin: 0 0 16px;
+}
+.result-card .meaning {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink);
+  max-width: 540px;
+  margin: 0 auto;
+  font-family: var(--serif);
+}
+
+/* Tres lecturas: cera, llama, humo */
+.result-card .readings {
+  margin-top: 28px;
+  display: grid;
+  gap: 14px;
+  text-align: left;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.result-card .reading {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-left: 3px solid var(--reading-accent, var(--gold-soft));
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.result-card .reading.reading-muy_favorable { --reading-accent: #7be495; }
+.result-card .reading.reading-favorable     { --reading-accent: var(--gold); }
+.result-card .reading.reading-ambiguo       { --reading-accent: #d9a93b; }
+.result-card .reading.reading-advertencia   { --reading-accent: #d97777; }
+
+.result-card .reading-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.result-card .reading-icon {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.result-card .reading-head > div { flex: 1; min-width: 0; }
+.result-card .reading-kicker {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 2px;
+}
+.result-card .reading h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.result-card .reading-omen {
+  font-size: 10px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--reading-accent);
+  border: 1px solid var(--reading-accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.result-card .reading p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+.result-card .combined-note {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--ink-dim);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+.result-card .combined-note strong {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 16px;
+}
+
+/* ── Galería ───────────────────────────────────────────────────────────── */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+.gallery-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: var(--radius);
+  padding: 32px 20px 20px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: border-color 0.25s;
+  cursor: pointer;
+}
+.gallery-item:hover { border-color: var(--gold); }
+.gallery-item .candle-figure { --cw: 60px; --ch: 100px; flex-shrink: 0; }
+.gallery-item .info h3 { margin: 0 0 4px; font-size: 18px; }
+.gallery-item .info .by { font-size: 12px; color: var(--ink-faint); margin-bottom: 2px; }
+.gallery-item .info .lit-at {
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+  margin-bottom: 8px;
+}
+.gallery-item .info .pet {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-dim);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gallery-item .info .status {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.gallery-item .info .status.finished { color: var(--ink-faint); }
+
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--ink-faint);
+}
+
+/* ── Loading / Spinner ─────────────────────────────────────────────────── */
+
+.loading {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--ink-faint);
+}
+.spinner {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(212, 175, 55, 0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Modal pago ────────────────────────────────────────────────────────── */
+
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal-bg.active { display: flex; }
+.modal {
+  background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 32px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.modal h3 { margin: 0 0 12px; font-size: 24px; }
+.modal p { color: var(--ink-dim); margin: 0 0 20px; }
+.modal .pay-fields { display: grid; gap: 12px; margin-bottom: 22px; }
+.modal .pay-fields input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font-family: var(--sans);
+  outline: none;
+}
+.modal .pay-fields input:focus { border-color: var(--gold); }
+.modal .actions { display: flex; gap: 10px; }
+.modal .actions .btn { flex: 1; }
+
+.note {
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-top: 14px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+
+.site-footer {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 12px;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+  border-top: 1px solid rgba(212, 175, 55, 0.08);
+  margin-top: 80px;
+}
