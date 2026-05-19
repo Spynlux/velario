@@ -12,7 +12,7 @@ WORKDIR /app
 COPY backend/package*.json ./backend/
 
 RUN cd backend \
- && npm install --omit=dev \
+ && npm ci --omit=dev \
  && npm cache clean --force
 
 # Copiamos el resto del código (backend + frontend, ambos los sirve Express)
